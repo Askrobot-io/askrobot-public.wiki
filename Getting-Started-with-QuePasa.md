@@ -25,4 +25,37 @@ _Please ensure that you keep these credentials secure and do not share them publ
 
 To populate your instance with the necessary data for search and RAG functionalities, use the document upload API endpoint. This section details the required and optional fields for the API request, allowing you to customize the data handling according to your needs
 
+### Endpoint
 
+POST: `https://askrobot-functions.azurewebsites.net/api/data`
+
+### Required Headers
+
+```
+Content-Type: application/json
+Authorization: Bearer <YOUR TOKEN>
+```
+
+### Request Body Format
+
+The JSON document for the request body contains several fields:
+
+* `client` (string): Your unique CLIENT_ID provided during the credentialing process.
+
+* `action` (string): Specifies the type of operation:
+* * `"upsert"`: Inserts new documents or updates existing ones based on the id.
+* * `"replace"`: Replaces all documents in your domain with the provided documents.
+* * `"delete"`: Removes documents identified by their ids.
+
+* `documents` (array): A list of documents to upload or modify, **applicable for upsert and replace actions**. Each document object includes:
+* * `id` (string): Unique identifier for the document.
+* * `url` (string): Link to the document's original location, used in RAG outputs for reference.
+* * `pages` (array): Each page object within the document must include:
+* * * `language` (string): Two-character language code (e.g., "en" for English).
+* * * `text` (string): The content of the page.
+* * `title` (optional, string): The title of the document.
+* * `keywords` (optional, string): Relevant keywords for search optimization.
+* * `created_at` (optional, datetime): The original creation date of the document in ISO 8601 format.
+* * `updated_at` (optional, datetime): The last update date of the document in ISO 8601 format.
+
+* `ids` (array): Document identifiers, **required for the delete action**.
