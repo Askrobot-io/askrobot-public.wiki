@@ -52,9 +52,22 @@ The JSON document for the request body contains several fields:
 * `documents` (array): A list of documents to upload or modify, **applicable for upsert and replace actions**. Each document object includes:
 * * `id` (string): Unique identifier for the document.
 * * `url` (string): Link to the document's original location, used in RAG outputs for reference.
+
+**You can have two options: to upload chunks (as an array) or to upload whole document itself — we do chunking in the latter case.**
+
+**To send chunks**
 * * `pages` (array): Each page object within the document represents a chunk of the document. Each chunk must include:
 * * * `language` (string): Two-character language code (e.g., "en" for English).
 * * * `text` (string): The content of the chunk.
+
+**To send documents — it is only supported for now for raw text, HTML or markdown**
+
+* * `text` (string): Raw text.
+* * `html` (string): Raw HTML.
+* * `markdown` (string): Raw markdown.
+
+**.**
+
 * * `title` (optional, string): The title of the document.
 * * `keywords` (optional, string): Relevant keywords for search optimization.
 * * `created_at` (optional, datetime): The original creation date of the document in ISO 8601 format.
