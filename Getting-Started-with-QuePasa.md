@@ -57,14 +57,14 @@ The JSON document for the request body contains several fields:
 
 **To send chunks**
 * * `pages` (array): Each page object within the document represents a chunk of the document. Each chunk must include:
-* * * `language` (string): Two-character language code (e.g., "en" for English).
+* * * `language` (string): Two-character language code (e.g., "en" for English). **Required field. It is important to properly set the language.**
 * * * `text` (string): The content of the chunk.
 
 **To send documents — it is only supported for now for raw text, HTML or markdown**
 * * `text` (string): Raw text.
 * * `html` (string): Raw HTML.
 * * `markdown` (string): Raw markdown.
-* * `language` (string): Two-character language code (e.g., "en" for English).
+* * `language` (string): Two-character language code (e.g., "en" for English) **Required field. It is important to properly set the language.**
 
 *Optional fields*
 
