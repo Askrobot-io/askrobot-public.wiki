@@ -64,6 +64,7 @@ The JSON document for the request body contains several fields:
 * * `text` (string): Raw text.
 * * `html` (string): Raw HTML.
 * * `markdown` (string): Raw markdown.
+* * `language` (string): Two-character language code (e.g., "en" for English).
 
 *Optional fields*
 
@@ -100,7 +101,8 @@ response = requests.post(
             {
                 'id': "test-1",
                 'url': "https://example.com/",
-                'text': "Hello, world!"
+                'text': "Hello, world!",
+                'language': "en"
             },
         ]
     },
