@@ -25,7 +25,7 @@ _Please ensure that you keep these credentials secure and do not share them publ
 
 To populate your instance with the necessary data for search and RAG functionalities, use the document upload API endpoint. This section details the required and optional fields for the API request, allowing you to customize the data handling according to your needs
 
-**Note:** Currently, the API requires you to manually split each document into chunks, which should be provided as a "pages" array for each document. Automatic chunking of documents will be supported in an upcoming API release, allowing you to upload documents in their entirety without pre-processing.
+**Note:** Automatic chunking of documents is currently only supported for raw text, HTML or Markdown documents. For other types of documents please either convert to formats above, or perform manual chunking and upload as raw chunks via the `pages` array in API. More formats with auto-chunking is coming in future releases 
 
 ### Endpoint
 
