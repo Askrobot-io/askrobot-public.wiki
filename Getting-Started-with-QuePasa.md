@@ -202,6 +202,17 @@ Key Fields
 
 This straightforward approach allows you to leverage the full capabilities of QuePasa's search and answer generation after your data is ready for use. 
 
+## Discord Bot
+
+### QuePasa is also available via Discord bot. It's easy to use!
+
+1) Join the server https://discord.gg/VzRnd8Gd
+2) Open DM messages with QuePasa Bot 
+3) Use `/start` command to register. 
+4) Send files to the bot as plain messages. Only `.txt`, `.md` and `.html` files are supported. You can select multiple files for sending. You can send them in multiple messages.
+5) Once all the files have been sent to the bot — begin processing them by using `/process` command. You can then check status using the same `/process` command. 
+6) As files get processed, you can use `/ask <question>` command to ask questions and get answers based on your data right away.
+
 ## Your Feedback Is Invaluable
 
 Feedback is crucial for us. If you encounter any issues, have suggestions, or need further assistance, please do not hesitate to contact us. You can reach out through several channels: reply to the email with your access token, contact the person who initially approached you, or send us an email at hello@quepasa.ai. Your input is invaluable to us and helps improve our service to better meet your needs.
