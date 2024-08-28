@@ -282,6 +282,39 @@ This straightforward approach allows you to leverage the full capabilities of Qu
 5) Once all the files have been sent to the bot — begin processing them by using `/process` command. You can then check status using the same `/process` command. 
 6) As files get processed, you can use `/ask <question>` command to ask questions and get answers based on your data right away.
 
+## Setup Telegram Bot
+
+### Chat with you data using Telegram
+
+1) Open https://t.me/BotFather
+2) Run /newbot, and follow instructions to receive access token
+3) 
+
+```python
+response = requests.post(
+    DOC_UPLOAD_API_ENDPOINT,
+    headers={
+        'Content-Type': 'application/json',
+        'Authorization': f'Bearer {ACCESS_TOKEN}',
+    },
+    json={
+        'client': CLIENT_ID,
+        'action': "telegram",
+        'token': TELEGRAM_ACCESS_TOKEN, # Token from @BotFather
+        'commands': {
+            'start': {
+                'name': "Bot info",
+                'message': "Hello, this is bot for my data",
+            },
+            'ask': {
+                'name': "Ask a question",
+                'message': "Ask any question",
+            },
+        },
+    },
+)
+```
+
 ## Your Feedback Is Invaluable
 
 Feedback is crucial for us. If you encounter any issues, have suggestions, or need further assistance, please do not hesitate to contact us. You can reach out through several channels: reply to the email with your access token, contact the person who initially approached you, or send us an email at hello@quepasa.ai. Your input is invaluable to us and helps improve our service to better meet your needs.
