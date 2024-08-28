@@ -68,6 +68,7 @@ The JSON document for the request body contains several fields:
 
 *Optional fields*
 
+* * 'domain' (optional, string): The name of a group of documents. By default, if the field is left empty, the domain name is "default".
 * * `title` (optional, string): The title of the document.
 * * `keywords` (optional, string): Relevant keywords for search optimization.
 * * `created_at` (optional, datetime): The original creation date of the document in ISO 8601 format.
