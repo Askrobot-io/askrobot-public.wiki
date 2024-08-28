@@ -180,7 +180,7 @@ response.json()
 
 ```python
 response = requests.get(
-    DOC_UPLOAD_API_ENDPOINT + f"?client={CLIENT_ID}&domain=website&id={doc_id}",
+    DOC_UPLOAD_API_ENDPOINT + f"?client={CLIENT_ID}&domain={domain}&id={doc_id}",
     headers = {
         'Content-Type': 'application/json',
         'Authorization': f'Bearer {ACCESS_TOKEN}',
