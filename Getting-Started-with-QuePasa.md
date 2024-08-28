@@ -288,7 +288,7 @@ This straightforward approach allows you to leverage the full capabilities of Qu
 
 1) Open https://t.me/BotFather
 2) Run /newbot, and follow instructions to receive access token
-3) 
+3) Setup bot via API call:
 
 ```python
 response = requests.post(
