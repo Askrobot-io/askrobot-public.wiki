@@ -48,6 +48,10 @@ The JSON document for the request body contains several fields:
 * * `"upsert"`: Inserts new documents or updates existing ones based on the id.
 * * `"replace"`: Replaces all documents in your domain with the provided documents.
 * * `"delete"`: Removes documents identified by their ids.
+* * `"reset"`: Remove all documents.
+* * `"list"`: List all document ids.
+
+***By default all operations are done in the `domain` = "default" (see optional fields).***
 
 * `documents` (array): A list of documents to upload or modify, **applicable for upsert and replace actions**. Each document object includes:
 * * `id` (string): Unique identifier for the document.
@@ -110,6 +114,32 @@ response = requests.post(
 )
 ```
 
+### Example code 2
+
+Here’s a Python example demonstrating how to reset documents:
+
+```python
+import requests
+
+# API Endpoint and Client Information
+DOC_UPLOAD_API_ENDPOINT = "https://askrobot-functions.azurewebsites.net/api/data"
+CLIENT_ID = "saas_your_client_id"
+ACCESS_TOKEN = "YOURTOKEN"
+
+# API POST Request
+response = requests.post(
+    DOC_UPLOAD_API_ENDPOINT,
+    headers={
+        'Content-Type': 'application/json',
+        'Authorization': f'Bearer {ACCESS_TOKEN}',
+    },
+    json={
+        'client': CLIENT_ID,
+        'action': "reset",
+    },
+)
+```
+
 ### Monitoring Document Upload Progress
 
 After uploading documents using the API, you receive a batch_id which is crucial for tracking the processing status of your upload batch. This ID is returned in the response of the upload call. You may want to save the `batch_id` for further reference.
@@ -140,6 +170,44 @@ response.json()
 
 ```python
 {'status': 'Batch state: backlog'}
+```
+
+```python
+{'status': 'Batch state: done', 'domain': 'test-text', 'processed_ids': ['test-7', 'test-6']}
+```
+
+#### Check the Document
+
+```python
+response = requests.get(
+    DOC_UPLOAD_API_ENDPOINT + f"?client={CLIENT_ID}&domain=website&id={doc_id}",
+    headers = {
+        'Content-Type': 'application/json',
+        'Authorization': f'Bearer {ACCESS_TOKEN}',
+    },
+)
+
+response.json()
+```
+
+#### Response Example
+
+```python
+{'status': 'OK',
+ 'data': {'id': 'test-7',
+  'url': 'https://example.com/test-7/',
+  'domain': 'test-text',
+  'updated_at': '2024-08-28T17:35:37Z',
+  'title': '',
+  'keywords': '',
+  'pages': [{'text': "School-Age Kids Growth & Development\nDevelopmental Milestones and Your 8-Year-Old Child8-Year-Olds Are Expanding Their Worlds\nBy Katherine Lee | Reviewed by Joel Forman, MDUpdated February 10, 2018Share Pin Email\nPrint\nEight-year-olds are becoming more confident about themselves and who they are.\nAt age 8, your child will likely have developed some interests and hobbies and will know what he or she likes or doesn't like.\nAt the same time, children this age are learning more about the world at large and are also better able to navigate social relationships with others more independently, with less guidance from parents.",
+    'keywords': '',
+    'language': 'en'},
+   {'text': 'At the same time, children this age are learning more about the world at large and are also better able to navigate social relationships with others more independently, with less guidance from parents.\nAt home, 8-year-olds are able to tackle more complicated household chores and take on more responsibility for taking care of themselves, even helping out with younger siblings.\nIn general, according to the CDC, these are some changes you may see in your child:\nShows more independence from parents and family.\nStarts to think about the future.\nUnderstands more about his or her place in the world.\nPays more attention to friendships and teamwork.\nWants to be liked and accepted by friends.1 Behavior and Daily Routines\nFabrice Le\nRouge/Getty Images\nThe 8-year-old\'s behavior and daily routines are shaped by the child\'s taste, interests, and personality.\nParents and other significant adults in the child\'s life should keep in mind the importance of being good role models since this is a time when children are figuring out the world and who they are and how they fit into it.\nAt this age, your child may get involved with more complex social activities and behaviors that help define his or her sense of self.\nEffective discipline techniques at this age include continuing to praise good behavior, focusing your child\'s efforts, what they can do and change, rather than innate traits (such as "you are smart").\nSet up and enforce consistent rules.\nDiscipline should be aimed at guiding your child rather than punishing.\nFollow it with a discussion with your child about what she could do differently next time.\nYour 8-year-old can do more self-care in regards to hygiene and may begin to want to be part of deciding what the family eats.\nYou might begin to give your child chores to contribute to the maintenance of the household and an allowance to begin to learn to manage money.\nAt this age, your child still needs 10 to 11 hours of sleep per night.2 Physical Development\nImage Source/Getty Images',
+    'keywords': '',
+    'language': 'en'}],
+  'languages': ['en'],
+  'created_at': '2024-08-28T17:35:37Z'}}
 ```
 
 #### Possible Batch States
