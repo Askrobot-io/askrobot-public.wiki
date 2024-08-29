@@ -287,7 +287,7 @@ This straightforward approach allows you to leverage the full capabilities of Qu
 ### Chat with you data using Telegram
 
 1) Open https://t.me/BotFather
-2) Run /newbot, and follow instructions to receive access token
+2) Run `/newbot`, and follow instructions to receive access token
 3) Setup bot via API call:
 
 ```python
