@@ -21,6 +21,11 @@ To access QuePasa's APIs, you need two key pieces of information: an authorizati
 
 _Please ensure that you keep these credentials secure and do not share them publicly to prevent unauthorized access to your account._
 
+## Google Colab
+Try it on Google Colab: 
+https://colab.research.google.com/drive/1SvkS7821Q5HJR5qoqZWGqMoGW-jHKTdB?usp=sharing
+Fill in `quepasa_client_id` and `quepasa_token` in the Secrets tab.
+
 ## Uploading Documents
 
 To populate your instance with the necessary data for search and RAG functionalities, use the document upload API endpoint. This section details the required and optional fields for the API request, allowing you to customize the data handling according to your needs
