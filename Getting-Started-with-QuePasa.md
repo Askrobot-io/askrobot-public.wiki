@@ -16,15 +16,19 @@ To access QuePasa's APIs, you need two key pieces of information: an authorizati
 
 ### Steps to Obtain Credentials
 
-1. Fill out the [API Access Request Form](https://forms.gle/1QUfUv9b8tDxBDBr9).
-1. Upon approval, you will receive your `auth_token` and `client_id` via email. Check your inbox (and possibly your spam folder) for this information.
+1. Join our Discord server [https://discord.gg/M9RB4cRDAt](https://discord.gg/M9RB4cRDAt)
+3. Upon joining, the QuePasa Bot will send you a direct message with instructions.
+2. Use the `/start` command to sign up and receive API credentials.
+4. **Note**: You can further use the QuePasa Bot as the GUI for your API ([see here](#discord-bot)), as well as Discord server for support (use **#support** channel) 
 
 _Please ensure that you keep these credentials secure and do not share them publicly to prevent unauthorized access to your account._
 
 ## Google Colab
-Try it on Google Colab: 
+For your convenience, the complete code is available as Colab Notebook.
+
 https://colab.research.google.com/drive/1SvkS7821Q5HJR5qoqZWGqMoGW-jHKTdB?usp=sharing
-Fill in `quepasa_client_id` and `quepasa_token` in the Secrets tab.
+
+Make sure to fill in the `quepasa_client_id` and `quepasa_token` vairables in the Secrets tab.
 
 ## Uploading Documents
 
@@ -280,10 +284,10 @@ This straightforward approach allows you to leverage the full capabilities of Qu
 
 ### QuePasa is also available via Discord bot. It's easy to use!
 
-1) Join the server https://discord.gg/VzRnd8Gd
+1) Join our server https://discord.gg/M9RB4cRDAt
 2) Open DM messages with QuePasa Bot 
 3) Use `/start` command to register. 
-4) Send files to the bot as plain messages. Only `.txt`, `.md` and `.html` files are supported. You can select multiple files for sending. You can send them in multiple messages.
+4) Send files to the bot as plain messages. Files supported: `.txt`, `.md`, `.html`, `.pdf`, `.docx`, `.xlsx (no formulas)`, `.pptx`. You can select multiple files for sending. You can send them in multiple messages.
 5) Once all the files have been sent to the bot — begin processing them by using `/process` command. You can then check status using the same `/process` command. 
 6) As files get processed, you can use `/ask <question>` command to ask questions and get answers based on your data right away.
 
@@ -322,4 +326,4 @@ response = requests.post(
 
 ## Your Feedback Is Invaluable
 
-Feedback is crucial for us. If you encounter any issues, have suggestions, or need further assistance, please do not hesitate to contact us. You can reach out through several channels: reply to the email with your access token, contact the person who initially approached you, or send us an email at hello@quepasa.ai. Your input is invaluable to us and helps improve our service to better meet your needs.
+Feedback is crucial for us. If you encounter any issues, have suggestions, or need further assistance, please do not hesitate to contact us. Please provide feedback in the Discord channel **#feedback**, or by sending a DM to admins. Your input is invaluable to us and helps improve our service to better meet your needs.
