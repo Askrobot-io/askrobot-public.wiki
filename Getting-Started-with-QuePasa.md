@@ -263,6 +263,11 @@ response = requests.post(
         'engine': "answer",  # Use "answer" for RAG, "search" for searching
         'client': CLIENT_ID,
         'question': "What's the meaning of life?",  # Your natural language query
+
+        # Optional:
+        # 'user_info': {
+        #     'id': 'replace-with-some-user-id'
+        # }
     },
 )
 
