@@ -235,6 +235,39 @@ The processing time can vary, often taking a few hours. Please periodically chec
 
 The extended processing time is necessary as the system optimizes its search algorithms to navigate through your uploaded data as effectively as possible.
 
+## Uploading Files
+
+Supported formats: pdf, doc, docx, ppt, pptx.
+
+*Optional fields*
+
+* * `language` (string): Two-character language code (e.g., "en" for English). If the language is not specified, it will be detected automatically.
+* * `domain` (optional, string): The name of a group of documents. By default, if the field is left empty, the domain name is "default".
+
+```python
+import requests
+
+# API Endpoint and Token
+DATA_API_ENDPOINT = "https://askrobot-functions.azurewebsites.net/api/data"
+ACCESS_TOKEN = "YOUR_ACCESS_TOKEN"
+
+with open('path-to-your-file.pdf', 'rb') as f:
+    response = requests.post(
+        DATA_API_ENDPOINT,
+        headers = {
+            'Authorization': f'Bearer {ACCESS_TOKEN}',
+        },
+        data = {
+            # Optional:
+            # 'domain': "default",
+            # 'language': "en",
+        },
+        files = {
+            'file': f
+        }
+    )
+```
+
 ## Searching or Generating RAG Answers on Your Data
 
 Once your data batch has been processed and is ready, you can use the provided APIs to either search through your data or generate natural language answers using the RAG functionality.
