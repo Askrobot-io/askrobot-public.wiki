@@ -158,6 +158,8 @@ batch_id = response.json()['data']['batch_id']
 Processing the uploaded data can take some time as the system optimizes search capabilities for your specific dataset. Use the following API call to check the status of your batch:
 
 ```python
+import requests
+
 # API Endpoint and Token
 DATA_API_ENDPOINT = "https://api.quepasa.ai/api/v1/upload/data"
 ACCESS_TOKEN = "YOUR_ACCESS_TOKEN"
@@ -186,6 +188,8 @@ response.json()
 #### Check the Document
 
 ```python
+import requests
+
 # API Endpoint and Token
 DATA_API_ENDPOINT = "https://api.quepasa.ai/api/v1/upload/data"
 ACCESS_TOKEN = "YOUR_ACCESS_TOKEN"
@@ -325,6 +329,8 @@ Key Fields
 3) Setup bot via API call:
 
 ```python
+import requests
+
 # API Endpoint and Token
 ACCESS_TOKEN = "YOUR_ACCESS_TOKEN"
 DATA_API_ENDPOINT = "https://api.quepasa.ai/api/v1/upload/data"
