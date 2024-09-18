@@ -12,7 +12,7 @@ Getting started with QuePasa involves three major steps:
 
 ## Obtaining API Credentials
 
-To access QuePasa's APIs, you need two key pieces of information: an authorization token and a client identifier (client_id). These credentials are needed for authenticating and making your API requests.
+To access QuePasa's APIs, you need an authorization token. It contains a client identifier (client_id) and the token itself (`<CLIENT_ID>:<TOKEN>`). This credential is required for authenticating and making your API requests.
 
 ### Steps to Obtain Credentials
 
@@ -28,7 +28,7 @@ For your convenience, the complete code is available as Colab Notebook.
 
 https://colab.research.google.com/drive/1SvkS7821Q5HJR5qoqZWGqMoGW-jHKTdB?usp=sharing
 
-Make sure to fill in the `quepasa_client_id` and `quepasa_token` vairables in the Secrets tab.
+Make sure to fill in the `quepasa_token` in the Secrets tab.
 
 ## Uploading Documents
 
@@ -38,20 +38,18 @@ To populate your instance with the necessary data for search and RAG functionali
 
 ### Endpoint
 
-POST: `https://askrobot-functions.azurewebsites.net/api/data`
+POST: `https://api.quepasa.ai/api/v1/upload/data`
 
 ### Required Headers
 
 ```
 Content-Type: application/json
-Authorization: Bearer <YOUR TOKEN>
+Authorization: Bearer <YOUR ACCESS TOKEN>
 ```
 
 ### Request Body Format
 
 The JSON document for the request body contains several fields:
-
-* `client` (string): Your unique CLIENT_ID provided during the credentialing process.
 
 * `action` (string): Specifies the type of operation:
 * * `"upsert"`: Inserts new documents or updates existing ones based on the id.
@@ -96,20 +94,18 @@ Here’s a Python example demonstrating how to upload documents using the docume
 ```python
 import requests
 
-# API Endpoint and Client Information
-DOC_UPLOAD_API_ENDPOINT = "https://askrobot-functions.azurewebsites.net/api/data"
-CLIENT_ID = "saas_your_client_id"
-ACCESS_TOKEN = "YOURTOKEN"
+# API Endpoint and Token
+DATA_API_ENDPOINT = "https://api.quepasa.ai/api/v1/upload/data"
+ACCESS_TOKEN = "YOUR_ACCESS_TOKEN"
 
 # API POST Request
 response = requests.post(
-    DOC_UPLOAD_API_ENDPOINT,
+    DATA_API_ENDPOINT,
     headers={
         'Content-Type': 'application/json',
         'Authorization': f'Bearer {ACCESS_TOKEN}',
     },
     json={
-        'client': CLIENT_ID,
         'action': "upsert",
         'documents': [
             {
@@ -130,20 +126,18 @@ Here’s a Python example demonstrating how to reset documents:
 ```python
 import requests
 
-# API Endpoint and Client Information
-DOC_UPLOAD_API_ENDPOINT = "https://askrobot-functions.azurewebsites.net/api/data"
-CLIENT_ID = "saas_your_client_id"
-ACCESS_TOKEN = "YOURTOKEN"
+# API Endpoint and Token
+DATA_API_ENDPOINT = "https://api.quepasa.ai/api/v1/upload/data"
+ACCESS_TOKEN = "YOUR_ACCESS_TOKEN"
 
 # API POST Request
 response = requests.post(
-    DOC_UPLOAD_API_ENDPOINT,
+    DATA_API_ENDPOINT,
     headers={
         'Content-Type': 'application/json',
         'Authorization': f'Bearer {ACCESS_TOKEN}',
     },
     json={
-        'client': CLIENT_ID,
         'action': "reset",
     },
 )
@@ -164,8 +158,12 @@ batch_id = response.json()['data']['batch_id']
 Processing the uploaded data can take some time as the system optimizes search capabilities for your specific dataset. Use the following API call to check the status of your batch:
 
 ```python
+# API Endpoint and Token
+DATA_API_ENDPOINT = "https://api.quepasa.ai/api/v1/upload/data"
+ACCESS_TOKEN = "YOUR_ACCESS_TOKEN"
+
 response = requests.get(
-    DOC_UPLOAD_API_ENDPOINT + f"?client={CLIENT_ID}&batch_id={batch_id}",
+    DOC_UPLOAD_API_ENDPOINT + f"?batch_id={batch_id}",
     headers = {
         'Content-Type': 'application/json',
         'Authorization': f'Bearer {ACCESS_TOKEN}',
@@ -188,8 +186,12 @@ response.json()
 #### Check the Document
 
 ```python
+# API Endpoint and Token
+DATA_API_ENDPOINT = "https://api.quepasa.ai/api/v1/upload/data"
+ACCESS_TOKEN = "YOUR_ACCESS_TOKEN"
+
 response = requests.get(
-    DOC_UPLOAD_API_ENDPOINT + f"?client={CLIENT_ID}&domain={domain}&id={doc_id}",
+    DATA_API_ENDPOINT + f"?domain={domain}&id={doc_id}",
     headers = {
         'Content-Type': 'application/json',
         'Authorization': f'Bearer {ACCESS_TOKEN}',
@@ -237,7 +239,7 @@ Once your data batch has been processed and is ready, you can use the provided A
 
 The endpoint for both search and RAG functionalities is different from the data upload endpoint:
 ```python
-API_ENDPOINT = 'https://askrobot.azurewebsites.net'
+RETRIEVE_API_ENDPOINT = 'https://api.quepasa.ai/api/v1/retrieve'
 ```
 
 ### Example Code for API Calls
@@ -248,19 +250,17 @@ Here is how you can structure your API calls to either search through your data 
 import requests
 
 # API Endpoint and Token
+RETRIEVE_API_ENDPOINT = 'https://api.quepasa.ai/api/v1/retrieve'
 ACCESS_TOKEN = "YOUR_ACCESS_TOKEN"
-CLIENT_ID = "YOUR_CLIENT_ID"
 
 response = requests.post(
-    API_ENDPOINT,
+    RETRIEVE_API_ENDPOINT,
     headers={
         'Content-Type': 'application/json',
         'Authorization': f'Bearer {ACCESS_TOKEN}',
     },
     json={
-        'api': True, 
         'engine': "answer",  # Use "answer" for RAG, "search" for searching
-        'client': CLIENT_ID,
         'question': "What is LLM?",  # Your natural language query
 
         # Optional:
@@ -325,14 +325,17 @@ Key Fields
 3) Setup bot via API call:
 
 ```python
+# API Endpoint and Token
+ACCESS_TOKEN = "YOUR_ACCESS_TOKEN"
+DATA_API_ENDPOINT = "https://api.quepasa.ai/api/v1/upload/data"
+
 response = requests.post(
-    DOC_UPLOAD_API_ENDPOINT,
+    DATA_API_ENDPOINT,
     headers={
         'Content-Type': 'application/json',
         'Authorization': f'Bearer {ACCESS_TOKEN}',
     },
     json={
-        'client': CLIENT_ID,
         'action': "telegram",
         'token': TELEGRAM_ACCESS_TOKEN, # Token from @BotFather
         'commands': {
