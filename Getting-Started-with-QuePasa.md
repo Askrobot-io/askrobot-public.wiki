@@ -241,7 +241,7 @@ Supported formats: pdf, doc, docx, ppt, pptx.
 
 *Optional fields*
 
-* * `language` (string): Two-character language code (e.g., "en" for English). If the language is not specified, it will be detected automatically.
+* * `language` (optional, string): Two-character language code (e.g., "en" for English). If the language is not specified, it will be detected automatically.
 * * `domain` (optional, string): The name of a group of documents. By default, if the field is left empty, the domain name is "default".
 
 ```python
