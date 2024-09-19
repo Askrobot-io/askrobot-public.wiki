@@ -248,7 +248,7 @@ Supported formats: pdf, doc, docx, ppt, pptx.
 import requests
 
 # API Endpoint and Token
-DATA_API_ENDPOINT = "https://askrobot-functions.azurewebsites.net/api/data"
+DATA_API_ENDPOINT = "https://api.quepasa.ai/api/v1/upload/data"
 ACCESS_TOKEN = "YOUR_ACCESS_TOKEN"
 
 with open('path-to-your-file.pdf', 'rb') as f:
