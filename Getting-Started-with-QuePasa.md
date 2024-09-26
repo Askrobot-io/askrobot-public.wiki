@@ -23,6 +23,12 @@ To access QuePasa's APIs, you need an authorization token. It contains a client 
 
 _Please ensure that you keep these credentials secure and do not share them publicly to prevent unauthorized access to your account._
 
+## Python SDK
+```
+pip install quepasa
+```
+See docs: https://github.com/askrobot-io/quepasa-python
+
 ## Google Colab
 For your convenience, the complete code is available as Colab Notebook.
 
